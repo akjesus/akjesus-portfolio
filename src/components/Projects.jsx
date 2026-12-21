@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight,
+
   GraduationCap,
   Globe,
   Database,
@@ -10,7 +10,7 @@ import {
 
 const projects = [
   {
-    title: "MU Academy School Management System",
+    title: "Comprehensive School Management System",
     category: "Featured Project",
     description:
       "A comprehensive school technology ecosystem connecting a public-facing school website with an administrative portal for managing academic operations, students, staff, and school activities.",
@@ -21,6 +21,7 @@ const projects = [
       "Student and staff administration",
       "Academic results and report cards",
       "Role-based portal access",
+      "Fees and Accounts Management",
     ],
     featured: true,
   },
@@ -56,7 +57,7 @@ const projects = [
     description:
       "Backend services and database architecture supporting authentication, academic workflows, finance operations, and communication between the portal and website.",
     icon: Database,
-    technologies: ["Node.js", "Express.js", "MySQL", "AWS"],
+    technologies: ["Laravel", "Express.js", "MySQL", "SQL Server", "Mongo DB", "Oracle DB"],
     features: [
       "RESTful API development",
       "Authentication and access control",
@@ -157,11 +158,6 @@ export default function Projects() {
                       </span>
                     ))}
                   </div>
-                </div>
-
-                <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-light)] transition group-hover:gap-3">
-                  Project Overview
-                  <ArrowUpRight size={17} />
                 </div>
               </motion.article>
             );

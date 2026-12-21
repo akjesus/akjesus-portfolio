@@ -12,19 +12,19 @@ const contactDetails = [
   {
     icon: Mail,
     title: "Email",
-    value: "your-email@example.com",
-    href: "mailto:your-email@example.com",
+    value: "cutytongy@gmail.com",
+    href: "mailto:cutytongy@gmail.com",
   },
   {
     icon: Phone,
     title: "Phone",
-    value: "+234 XXX XXX XXXX",
-    href: "tel:+234XXXXXXXXXX",
+    value: "+234 802 074 5685",
+    href: "tel:+2348020745685",
   },
   {
     icon: MapPin,
     title: "Location",
-    value: "Nigeria",
+    value: "Enugu, Nigeria",
     href: null,
   },
 ];

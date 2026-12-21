@@ -1,6 +1,6 @@
 
 import { ArrowUp, Heart } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaTwitter, FaFacebook } from "react-icons/fa";
 
 const footerLinks = [
   { name: "About", href: "#about" },
@@ -34,7 +34,7 @@ export default function Footer() {
         </a>
 
             <p className="mt-3 text-sm text-[var(--color-muted)]">
-              Full-Stack Developer & IT Consultant
+              Full-Stack Developer & ICT Engineer 
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export default function Footer() {
           {/* Social links */}
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/"
+              href="https://github.com/akjesus"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -64,13 +64,22 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.twitter.com/akjesus01"
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn"
+              aria-label="Twitter"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-muted)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)]"
             >
-              <FaLinkedinIn size={18} />
+              <FaTwitter size={18} />
+            </a>
+            <a
+              href="https://www.facebook.com/akjesus"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-muted)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)]"
+            >
+              <FaFacebook size={18} />
             </a>
           </div>
         </div>
@@ -79,7 +88,7 @@ export default function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row">
           <p className="text-xs text-[var(--color-muted)]">
-            © {new Date().getFullYear()} AK. All rights reserved.
+            © {new Date().getFullYear()} All rights reserved.
           </p>
 
           <p className="flex items-center gap-1.5 text-xs text-[var(--color-muted)]">

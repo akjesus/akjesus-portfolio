@@ -7,44 +7,143 @@ import {
   Database,
   Cloud,
   Wrench,
+  Network,
+  ShieldCheck,
 } from "lucide-react";
 
 const skillGroups = [
   {
     title: "Frontend Development",
     icon: Monitor,
-    description: "Building modern, responsive user interfaces.",
-    skills: ["HTML5", "CSS3", "JavaScript", "React", "Vite", "Tailwind CSS"],
+    description: "Building modern, responsive and engaging user interfaces.",
+    skills: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "PHP",
+      "Laravel",
+      "Bootstrap"
+    ],
   },
   {
     title: "Backend Development",
     icon: Server,
-    description: "Developing APIs and application logic.",
-    skills: ["Node.js", "Express.js", "REST APIs", "Authentication"],
+    description: "Developing secure APIs, server-side applications and business logic.",
+    skills: [
+      "Node.js",
+      "Nest.js",,
+      "Express.js",
+      "REST APIs",
+      "Authentication",
+      "API Integration",
+    ],
   },
   {
-    title: "Database Management",
+    title: "Database Administration",
     icon: Database,
-    description: "Structuring and managing application data.",
-    skills: ["MySQL", "SQL", "Database Design"],
+    description: "Database design, administration, data management and optimisation.",
+    skills: [
+      "MySQL",
+      "Oracle Database",
+      "Oracle DBA",
+      "MongoDB",
+      "MongoDB DBA",
+      "SQL",
+      "Database Design",
+    ],
+  },
+  {
+    title: "Networking & Infrastructure",
+    icon: Network,
+    description: "Network configuration, connectivity management and infrastructure support.",
+    skills: [
+      "CCNA Networking",
+      "LAN / WAN",
+      "TCP/IP",
+      "Routing & Switching",
+      "Network Troubleshooting",
+      "Structured Cabling",
+      "Wireless LAN",
+    ],
+  },
+  {
+    title: "Systems Administration",
+    icon: Server,
+    description: "Managing computer systems, servers and IT environments.",
+    skills: [
+      "Windows Administration",
+      "Windows Server",
+      "Linux",
+      "MCSE-related Skills",
+      "User Management",
+      "System Configuration",
+    ],
   },
   {
     title: "Cloud & Deployment",
     icon: Cloud,
-    description: "Deploying and maintaining web applications.",
-    skills: ["AWS S3", "AWS Route 53", "Nginx", "PM2", "SSL"],
+    description: "Deploying, hosting and maintaining applications and cloud infrastructure.",
+    skills: [
+      "AWS S3",
+      "AWS Route 53",
+      "Nginx",
+      "PM2",
+      "SSL Configuration",
+      "Cloud Deployment",
+    ],
+  },
+  {
+    title: "Hardware & Technical Support",
+    icon: Wrench,
+    description: "Computer maintenance, diagnostics, repairs and technical support.",
+    skills: [
+      "CompTIA A+ Skills",
+      "Hardware Maintenance",
+      "Computer Diagnostics",
+      "Hardware Upgrades",
+      "Troubleshooting",
+      "Preventive Maintenance",
+    ],
+  },
+  {
+    title: "Security & IT Solutions",
+    icon: ShieldCheck,
+    description: "Supporting security systems, digital examinations and integrated IT solutions.",
+    skills: [
+      "CCTV Installation",
+      "CCTV Configuration",
+      "Surveillance Monitoring",
+      "CBT Systems",
+      "Examination Administration",
+      "IT Consulting",
+    ],
   },
   {
     title: "Development Tools",
     icon: Wrench,
-    description: "Tools that support efficient development workflows.",
-    skills: ["Git", "GitHub", "VS Code", "Postman", "npm"],
+    description: "Tools that support efficient development and collaboration workflows.",
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Postman",
+      "npm",
+    ],
   },
   {
     title: "Software Engineering",
     icon: Code2,
-    description: "Building maintainable and integrated solutions.",
-    skills: ["Component Architecture", "API Integration", "Responsive Design"],
+    description: "Building maintainable, scalable and integrated digital solutions.",
+    skills: [
+      "Component Architecture",
+      "API Integration",
+      "Responsive Design",
+      "Application Development",
+      "System Integration",
+    ],
   },
 ];
 
@@ -71,8 +170,9 @@ export default function Skills() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-[var(--color-muted)]">
-            Technologies and tools I use to design, build, integrate, and
-            deploy digital solutions.
+            A broad range of technical competencies spanning software
+            engineering, database administration, networking, systems
+            administration, cloud infrastructure and IT support.
           </p>
         </motion.div>
 

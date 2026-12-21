@@ -7,6 +7,10 @@ import {
   Cloud,
   Settings,
   Lightbulb,
+  Network,
+  Cctv,
+  Wrench,
+  Monitor,
   ArrowUpRight,
 } from "lucide-react";
 
@@ -47,6 +51,30 @@ const services = [
     description:
       "Practical technical guidance to help businesses evaluate technology options, plan projects, and solve IT challenges.",
   },
+  {
+    icon: Network,
+    title: "Networking & Infrastructure",
+    description:
+      "Network installation and configuration, LAN/WAN setup, structured cabling, router and switch configuration, and network troubleshooting.",
+  },
+  {
+    icon: Cctv,
+    title: "CCTV Installation & Monitoring",
+    description:
+      "Security camera installation, surveillance system configuration, remote viewing setup, monitoring, and maintenance.",
+  },
+  {
+    icon: Wrench,
+    title: "Hardware Maintenance & Support",
+    description:
+      "Computer diagnostics, hardware repairs, system upgrades, preventive maintenance, and technical troubleshooting.",
+  },
+  {
+    icon: Monitor,
+    title: "CBT Services",
+    description:
+      "Computer-Based Test platform setup, examination administration, computer system configuration, and technical support for digital examinations.",
+  },
 ];
 
 export default function Services() {
@@ -72,8 +100,10 @@ export default function Services() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-[var(--color-muted)]">
-            I provide technology services that help individuals and
-            organisations build, improve, and maintain their digital
+            From software development and cloud solutions to networking,
+            security systems, hardware support, and computer-based testing,
+            I provide practical technology services that help individuals
+            and organisations build, improve, and maintain their IT
             infrastructure.
           </p>
         </motion.div>
