@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 import profileImage from "../assets/images/profile.png";
 
 export default function Hero() {
@@ -32,7 +32,7 @@ export default function Hero() {
           <h2 className="mt-6 text-xl font-semibold text-[var(--color-text)] sm:text-2xl">
             Full-Stack Developer
             <span className="text-[var(--color-accent-light)]"> & </span>
-            IT Consultant
+            ICT Engineer
           </h2>
 
           <p className="mt-6 max-w-xl text-base leading-8 text-[var(--color-muted)]">
@@ -45,7 +45,7 @@ export default function Hero() {
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-6 py-3.5 text-sm font-semibold text-white transition hover:brightness-110">
-              Explore My Work
+              Explore
               <ArrowUpRight size={18} />
             </a>
 
@@ -63,7 +63,7 @@ export default function Hero() {
             </span>
 
             <a
-              href="https://github.com/"
+              href="https://github.com/akjesus"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -72,12 +72,12 @@ export default function Hero() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.x.com/akjesus01"
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn"
+              aria-label="Twitter"
               className="text-[var(--color-muted)] transition hover:text-[var(--color-accent-light)]">
-              <FaLinkedinIn size={20} />
+              <FaTwitter size={20} />
             </a>
           </div>
         </motion.div>
