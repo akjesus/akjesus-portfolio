@@ -1,6 +1,14 @@
 
 import { useEffect, useState } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import {
+  Menu,
+  X,
+  Sun,
+  Moon,
+  Monitor,
+  ChevronDown,
+  Check,
+} from "lucide-react";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -12,71 +20,95 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-function BrandMark() {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      className="h-10 w-10 shrink-0"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <text
-        x="4"
-        y="35"
-        fill="var(--color-text)"
-        fontSize="31"
-        fontWeight="800"
-        letterSpacing="-3"
-        fontFamily="Outfit, sans-serif"
-      >
-        ak
-      </text>
-
-      <path
-        d="M3 32C12 7 37 3 44 13C39 25 21 39 5 39"
-        stroke="#14B8A6"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+const themeOptions = [
+  { value: "system", label: "System", icon: Monitor },
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [theme, setTheme] = useState("dark");
+  const [themePreference, setThemePreference] = useState("system");
+  const [systemTheme, setSystemTheme] = useState("dark");
 
-  // Initialize and remember theme
+  // Apply the selected theme preference
   useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      "(prefers-color-scheme: light)"
+    );
+
     const savedTheme = localStorage.getItem("portfolio-theme");
 
-    const preferredTheme =
-      savedTheme ||
-      (window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark");
+    const initialPreference = ["system", "light", "dark"].includes(
+      savedTheme
+    )
+      ? savedTheme
+      : "system";
 
-    setTheme(preferredTheme);
-    document.documentElement.classList.toggle(
-      "light",
-      preferredTheme === "light"
-    );
+    const applyTheme = (preference, systemIsLight) => {
+      const resolvedTheme =
+        preference === "system"
+          ? systemIsLight
+            ? "light"
+            : "dark"
+          : preference;
+
+      document.documentElement.classList.toggle(
+        "light",
+        resolvedTheme === "light"
+      );
+
+      return resolvedTheme;
+    };
+
+    setThemePreference(initialPreference);
+    setSystemTheme(mediaQuery.matches ? "light" : "dark");
+
+    applyTheme(initialPreference, mediaQuery.matches);
+
+    const handleSystemThemeChange = (event) => {
+      const newSystemTheme = event.matches ? "light" : "dark";
+
+      setSystemTheme(newSystemTheme);
+
+      if (initialPreference === "system" ||
+          localStorage.getItem("portfolio-theme") === "system" ||
+          !["light", "dark"].includes(
+            localStorage.getItem("portfolio-theme")
+          )) {
+        document.documentElement.classList.toggle(
+          "light",
+          event.matches
+        );
+      }
+    };
+
+    mediaQuery.addEventListener("change", handleSystemThemeChange);
+
+    return () => {
+      mediaQuery.removeEventListener(
+        "change",
+        handleSystemThemeChange
+      );
+    };
   }, []);
 
-  // Change theme
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
+  // Select a theme preference
+  const selectTheme = (preference) => {
+    setThemePreference(preference);
+    setThemeMenuOpen(false);
 
-    setTheme(newTheme);
+    localStorage.setItem("portfolio-theme", preference);
+
+    const resolvedTheme =
+      preference === "system" ? systemTheme : preference;
 
     document.documentElement.classList.toggle(
       "light",
-      newTheme === "light"
+      resolvedTheme === "light"
     );
-
-    localStorage.setItem("portfolio-theme", newTheme);
   };
 
   // Detect active section
@@ -117,6 +149,14 @@ export default function Navbar() {
     setMenuOpen(false);
   };
 
+  const currentTheme =
+    themePreference === "system" ? systemTheme : themePreference;
+
+  const CurrentThemeIcon =
+    themeOptions.find(
+      (option) => option.value === themePreference
+    )?.icon || Monitor;
+
   return (
     <header className="fixed left-0 top-0 z-50 w-full border-b border-[var(--color-border)] bg-[var(--color-navbar)] backdrop-blur-xl">
       <nav className="container mx-auto flex h-20 items-center justify-between px-5">
@@ -127,7 +167,6 @@ export default function Navbar() {
           aria-label="akjesus - Home"
           className="flex items-center gap-2"
         >
-
           <span className="text-2xl font-extrabold tracking-tight">
             <span className="text-[var(--color-text)]">ak</span>
             <span className="text-[var(--color-accent-light)]">
@@ -175,28 +214,59 @@ export default function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-3">
-          {/* Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="rounded-full border border-[var(--color-border)] p-2.5 text-[var(--color-text)] transition-all duration-300 hover:border-teal-500 hover:text-teal-500"
-            aria-label={
-              theme === "dark"
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-            }
-            title={
-              theme === "dark"
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-            }
-          >
-            {theme === "dark" ? (
-              <Sun size={19} />
-            ) : (
-              <Moon size={19} />
+          {/* Theme Selector */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setThemeMenuOpen(!themeMenuOpen)}
+              aria-label={`Theme preference: ${themePreference}`}
+              aria-expanded={themeMenuOpen}
+              className="flex items-center gap-2 rounded-full border border-[var(--color-border)] px-3 py-2.5 text-[var(--color-text)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)]"
+            >
+              <CurrentThemeIcon size={18} />
+              <ChevronDown
+                size={14}
+                className={`transition-transform ${
+                  themeMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {themeMenuOpen && (
+              <div className="absolute right-0 top-full z-50 mt-3 w-44 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-2 shadow-2xl">
+                <p className="px-3 py-2 text-xs font-semibold uppercase tracking-widest text-[var(--color-muted)]">
+                  Appearance
+                </p>
+
+                {themeOptions.map((option) => {
+                  const Icon = option.icon;
+                  const isSelected =
+                    themePreference === option.value;
+
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => selectTheme(option.value)}
+                      className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm transition hover:bg-[var(--color-tertiary)]"
+                      style={{
+                        color: isSelected
+                          ? "var(--color-accent-light)"
+                          : "var(--color-text)",
+                      }}
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon size={17} />
+                        {option.label}
+                      </span>
+
+                      {isSelected && <Check size={16} />}
+                    </button>
+                  );
+                })}
+              </div>
             )}
-          </button>
+          </div>
 
           {/* Mobile Menu Button */}
           <button
